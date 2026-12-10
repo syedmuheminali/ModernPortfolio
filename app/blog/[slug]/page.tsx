@@ -37,6 +37,12 @@ export async function generateStaticParams() {
   }))
 }
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://syedmuheminali.vercel.app'
+
+function getPostOgImage(coverImage: string) {
+  return coverImage === '/placeholder.jpg' ? '/opengraph-image' : coverImage
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const post = BLOG_POSTS.find(p => p.slug === slug)
@@ -47,25 +53,38 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
+  const postUrl = `${baseUrl}/blog/${post.slug}`
+  const ogImage = getPostOgImage(post.coverImage)
+
   return {
     title: `${post.title} | Syed Muhemin Ali`,
     description: post.excerpt,
     keywords: post.tags,
     authors: [{ name: post.author.name }],
+    alternates: {
+      canonical: postUrl,
+    },
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      url: postUrl,
       type: 'article',
       publishedTime: post.isoDate,
       authors: [post.author.name],
       images: [
         {
-          url: post.coverImage,
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: post.title,
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.excerpt,
+      images: [ogImage],
     },
   }
 }
@@ -80,9 +99,40 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   // Related posts (excluding current)
   const relatedPosts = BLOG_POSTS.filter(p => p.slug !== slug).slice(0, 2)
+  const postUrl = `${baseUrl}/blog/${post.slug}`
+  const postImage = `${baseUrl}${getPostOgImage(post.coverImage)}`
+
+  const blogPostingJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    image: postImage,
+    datePublished: post.isoDate,
+    dateModified: post.isoDate,
+    keywords: post.tags.join(', '),
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': postUrl,
+    },
+    author: {
+      '@type': 'Person',
+      name: post.author.name,
+      url: baseUrl,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: post.author.name,
+      url: baseUrl,
+    },
+  }
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
+      />
       <ScrollProgress />
       <Header />
 

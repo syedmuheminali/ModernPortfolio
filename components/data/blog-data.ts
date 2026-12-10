@@ -61,7 +61,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Syed Muhemin Ali',
       role: 'Full Stack & MERN Developer',
-      avatar: '/profile-photo.jpeg',
+      avatar: '/muhemin.jpeg',
     },
     content: {
       hook: `I thought learning backend meant learning Node.js and Express.js.\nSo I focused on:`,
@@ -216,7 +216,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Syed Muhemin Ali',
       role: 'Full Stack & MERN Developer',
-      avatar: '/profile-photo.jpeg',
+      avatar: '/muhemin.jpeg',
     },
     content: {
       hook: `Next.js App Router transformed how we think about full stack React applications. But with great power comes new architectural challenges.`,
@@ -299,7 +299,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Syed Muhemin Ali',
       role: 'Full Stack & MERN Developer',
-      avatar: '/profile-photo.jpeg',
+      avatar: '/muhemin.jpeg',
     },
     content: {
       hook: `Cross-platform mobile development with React Native is fast to build, but keeping it smooth at 60 FPS requires disciplined state and asset architecture.`,

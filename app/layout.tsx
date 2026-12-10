@@ -65,6 +65,8 @@ export const metadata: Metadata = {
     'TypeScript Developer',
     'JavaScript Developer',
     'MongoDB Developer',
+    'MySQL Developer',
+    'MySQL',
     'Express.js Developer',
     'iOS App Development',
     'Android App Development',
@@ -115,7 +117,7 @@ export const metadata: Metadata = {
         alt: 'Syed Muhemin Ali - Full Stack & MERN Developer Pakistan',
       },
       {
-        url: '/profile-photo.jpeg',
+        url: '/muhemin.jpeg',
         width: 800,
         height: 800,
         alt: 'Syed Muhemin Ali',
@@ -182,7 +184,7 @@ const jsonLd = {
       description:
         'Professional Full Stack Developer, MERN Stack & React Native Specialist based in Karachi, Pakistan, specializing in high-performance full-stack web apps, iOS and Android mobile apps, Next.js web applications, and full stack JavaScript/TypeScript systems.',
       url: baseUrl,
-      image: `${baseUrl}/profile-photo.jpeg`,
+      image: `${baseUrl}/muhemin.jpeg`,
       email: 'mailto:smuheminali@gmail.com',
       address: {
         '@type': 'PostalAddress',
@@ -214,6 +216,7 @@ const jsonLd = {
         'Node.js',
         'Express.js',
         'MongoDB',
+        'MySQL',
         'REST APIs',
         'Redux Toolkit',
         'Tailwind CSS',
@@ -225,7 +228,7 @@ const jsonLd = {
           '@type': 'City',
           name: 'Karachi',
         },
-        skills: 'Full Stack Web Development, MERN Stack, React Native, Node.js, Next.js, TypeScript',
+        skills: 'Full Stack Web Development, MERN Stack, React Native, Node.js, Next.js, TypeScript, MySQL',
       },
       worksFor: {
         '@type': 'Organization',

@@ -1,6 +1,7 @@
 import { ArrowUpRight, BriefcaseBusiness, Globe2 } from 'lucide-react'
 import { Reveal } from '@/components/common/reveal'
 import { SectionLabel } from '@/components/common/section-label'
+import { StatusDot } from '@/components/common/status-dot'
 import { experience } from '@/components/data/portfolio-data'
 
 export function ExperienceSection() {
@@ -20,7 +21,7 @@ export function ExperienceSection() {
                 <div aria-hidden="true" className="absolute -right-12 -top-16 size-40 rounded-full border border-white/10" />
                 <div aria-hidden="true" className="absolute -right-5 -top-9 size-28 rounded-full border border-white/10" />
                 <div className="relative flex items-center gap-2 text-xs font-medium text-white/65">
-                  <span className="size-2 rounded-full bg-emerald-400" /> Open to opportunities
+                  <StatusDot tone="bright" /> Open to opportunities
                 </div>
                 <p className="relative mt-5 text-xl font-semibold tracking-tight sm:mt-6 sm:text-2xl">
                   MERN Stack &amp; Mobile Engineer

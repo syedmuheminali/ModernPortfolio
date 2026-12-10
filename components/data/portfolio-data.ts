@@ -30,6 +30,7 @@ export const navItems = ['About', 'Skills', 'Projects', 'Experience', 'Services'
 
 export const stack = [
   'MongoDB',
+  'MySQL',
   'Express.js',
   'React.js',
   'Node.js',
@@ -62,6 +63,7 @@ export const skills = {
   'Mobile & Backend APIs': [
     'React Native',
     'Expo',
+    'MySQL',
     'REST APIs',
     'JWT Authentication',
     'Mongoose',
@@ -130,7 +132,7 @@ export const projects: ProjectItem[] = [
     coverImage: undefined, // Yahan aap card cover image add kar sakte hain (e.g. image import karke)
     images: [], // Yahan aap modal ke screenshots add kar sakte hain (e.g. [image1, image2])
     githubUrl: 'https://github.com/syedmuheminali', // Yahan apna GitHub link lagayein
-    liveUrl: 'https://example.com', // Yahan apna Live Demo link lagayein
+    liveUrl: undefined, // Yahan apna Live Demo link lagayein
   },
   {
     title: 'School Management System',
@@ -144,7 +146,7 @@ export const projects: ProjectItem[] = [
     coverImage: undefined, // Yahan aap card cover image add kar sakte hain
     images: [], // Yahan aap modal ke screenshots add kar sakte hain
     githubUrl: 'https://github.com/syedmuheminali', // Yahan apna GitHub link lagayein
-    liveUrl: 'https://example.com', // Yahan apna Live Demo link lagayein
+    liveUrl: undefined, // Yahan apna Live Demo link lagayein
   },
   {
     title: 'MotorCar Service Platform',
@@ -158,7 +160,7 @@ export const projects: ProjectItem[] = [
     coverImage: undefined, // Yahan aap card cover image add kar sakte hain
     images: [], // Yahan aap modal ke screenshots add kar sakte hain
     githubUrl: 'https://github.com/syedmuheminali', // Yahan apna GitHub link lagayein
-    liveUrl: 'https://example.com', // Yahan apna Live Demo link lagayein
+    liveUrl: undefined, // Yahan apna Live Demo link lagayein
   },
 ]
 

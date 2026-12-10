@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Check, Code2, ExternalLink, Mail } from 'lucide-react'
 import { Reveal } from '@/components/common/reveal'
 import { SectionLabel } from '@/components/common/section-label'
+import { StatusDot } from '@/components/common/status-dot'
 
 export function ContactSection() {
   const [name, setName] = useState('')
@@ -106,7 +107,7 @@ export function ContactSection() {
                 <Code2 className="size-4 shrink-0" /> GitHub profile
               </a>
               <span className="flex items-center gap-3">
-                <span className="size-2 shrink-0 rounded-full bg-emerald-400" /> Available for new opportunities
+                <StatusDot tone="bright" /> Available for new opportunities
               </span>
             </div>
           </div>

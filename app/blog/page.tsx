@@ -7,10 +7,12 @@ import { Reveal } from '@/components/common/reveal'
 import { BLOG_POSTS } from '@/components/data/blog-data'
 import { BlogListClient } from '@/components/blog/blog-list-client'
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://syedmuheminali.vercel.app'
+
 export const metadata: Metadata = {
   title: 'Engineering Blog & Architectural Roadmaps | Syed Muhemin Ali',
   description:
-    'Deep dives, practical roadmaps, and architectural lessons on Node.js, Express, MongoDB, Clean Architecture, React Native, and Next.js by Syed Muhemin Ali.',
+    'Deep dives, practical roadmaps, and architectural lessons on Node.js, Express, MongoDB, MySQL, Clean Architecture, React Native, and Next.js by Syed Muhemin Ali.',
   keywords: [
     'Backend Architecture',
     'Node.js Roadmap',
@@ -20,12 +22,30 @@ export const metadata: Metadata = {
     'Full Stack Developer Karachi',
     'Syed Muhemin Ali Blog',
   ],
+  alternates: {
+    canonical: `${baseUrl}/blog`,
+  },
   openGraph: {
     title: 'Engineering Blog & Architectural Roadmaps | Syed Muhemin Ali',
     description:
       'Practical backend roadmaps, clean architecture patterns, and full-stack engineering guides.',
-    url: 'https://syedmuheminali.vercel.app/blog',
+    url: `${baseUrl}/blog`,
     type: 'website',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Engineering Blog & Architectural Roadmaps | Syed Muhemin Ali',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Engineering Blog & Architectural Roadmaps | Syed Muhemin Ali',
+    description:
+      'Practical backend roadmaps, clean architecture patterns, and full-stack engineering guides.',
+    images: ['/opengraph-image'],
   },
 }
 

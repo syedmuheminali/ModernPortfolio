@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Braces, Database, Smartphone } from 'lucide-react'
 import { Reveal } from '@/components/common/reveal'
 import { SectionLabel } from '@/components/common/section-label'
+import { StatusDot } from '@/components/common/status-dot'
 
 export function AboutSection() {
   const prefersReducedMotion = useReducedMotion()
@@ -35,7 +36,7 @@ export function AboutSection() {
               transition={prefersReducedMotion ? undefined : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             >
               <img
-                src="/profile-photo.jpeg"
+                src="/muhemin.jpeg"
                 alt="Syed Muhemin Ali"
                 className="size-full object-cover object-[center_28%]"
               />
@@ -59,7 +60,7 @@ export function AboutSection() {
               <Database aria-label="MongoDB and backend" className="size-4 sm:size-5" />
             </div>
             <div className="absolute bottom-1 right-0 flex items-center gap-2 rounded-full border border-border bg-card/95 px-3 py-1.5 text-[11px] font-medium shadow-lg backdrop-blur sm:bottom-2 sm:-right-2 sm:px-3 sm:py-2 sm:text-xs">
-              <span className="size-2 rounded-full bg-emerald-500" /> MERN Stack &amp; Mobile
+              <StatusDot /> MERN Stack &amp; Mobile
             </div>
           </div>
         </Reveal>

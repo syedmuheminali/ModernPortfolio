@@ -13,7 +13,7 @@ export function PageLoader() {
     let startTime: number | null = null
     let animationFrame = 0
     let finishTimer: ReturnType<typeof setTimeout> | undefined
-    const duration = prefersReducedMotion ? 450 : 1400
+    const duration = prefersReducedMotion ? 150 : 450
 
     function updateProgress(timestamp: number) {
       if (startTime === null) startTime = timestamp
@@ -23,7 +23,7 @@ export function PageLoader() {
       if (fraction < 1) {
         animationFrame = requestAnimationFrame(updateProgress)
       } else {
-        finishTimer = setTimeout(() => setIsLoading(false), 180)
+        finishTimer = setTimeout(() => setIsLoading(false), 60)
       }
     }
 
@@ -39,10 +39,11 @@ export function PageLoader() {
       {isLoading && (
         <motion.div
           key="page-loader"
+          aria-hidden="true"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
-          className="fixed inset-0 z-[100] grid place-items-center bg-background px-6 text-foreground"
+          transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
+          className="pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-background px-6 text-foreground"
         >
           <div className="w-full max-w-xs text-center">
             <motion.div
