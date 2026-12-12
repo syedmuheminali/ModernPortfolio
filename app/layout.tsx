@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { ThemeProvider } from 'next-themes'
 import { Snowfall } from '@/components/common/snowfall'
+import { PwaNetworkManager } from '@/components/common/pwa-network-manager'
 import { PageLoader } from '@/components/page-loader'
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://syedmuheminali.vercel.app'
@@ -267,6 +268,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <PageLoader />
           <Snowfall />
+          <PwaNetworkManager />
           {children}
           {process.env.NODE_ENV === 'production' && <Analytics />}
         </ThemeProvider>
