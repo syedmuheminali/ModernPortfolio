@@ -3,12 +3,64 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { NavbarBrand } from '@/components/navbar-brand'
 
 export const navItems = ['About', 'Skills', 'Projects', 'Experience', 'Services', 'Blog']
+
+function LetsTalkCta({
+  href,
+  onClick,
+  fullWidth = false,
+}: {
+  href: string
+  onClick?: () => void
+  fullWidth?: boolean
+}) {
+  const prefersReducedMotion = useReducedMotion()
+
+  return (
+    <motion.div
+      whileHover={prefersReducedMotion ? undefined : { scale: 1.03, y: -1 }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className={`group relative inline-flex rounded-full p-[1.5px] shadow-[0_6px_20px_rgba(59,130,246,0.14)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(59,130,246,0.28)] ${
+        fullWidth ? 'w-full' : ''
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-0.5 rounded-full bg-gradient-to-r from-sky-400/35 via-emerald-400/30 to-indigo-400/35 opacity-60 blur-sm transition-opacity duration-300 group-hover:opacity-100"
+      />
+      <Link
+        href={href}
+        onClick={onClick}
+        className={`relative inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors ${
+          fullWidth ? 'w-full py-2.5' : ''
+        }`}
+      >
+        {!prefersReducedMotion && (
+          <motion.span
+            aria-hidden="true"
+            initial={{ x: '-140%' }}
+            animate={{ x: '240%' }}
+            transition={{
+              duration: 1.3,
+              repeat: Infinity,
+              repeatDelay: 2.6,
+              ease: 'easeInOut',
+            }}
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-20 bg-gradient-to-r from-transparent via-background/25 to-transparent"
+          />
+        )}
+        <span className="relative">Let&apos;s talk</span>
+        <ArrowUpRight className="relative size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </Link>
+    </motion.div>
+  )
+}
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -49,12 +101,7 @@ export function Header() {
 
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
-          <Link
-            href={isHome ? '#contact' : '/#contact'}
-            className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition hover:scale-[1.03]"
-          >
-            Let&apos;s talk <ArrowUpRight className="size-4" />
-          </Link>
+          <LetsTalkCta href={isHome ? '#contact' : '/#contact'} />
         </div>
 
         <div className="flex items-center gap-1.5 md:hidden">
@@ -90,13 +137,11 @@ export function Header() {
             ))}
           </div>
           <div className="mt-3 border-t border-border pt-3">
-            <Link
-              onClick={() => setMenuOpen(false)}
+            <LetsTalkCta
               href={isHome ? '#contact' : '/#contact'}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-foreground px-4 py-2.5 text-sm font-medium text-background"
-            >
-              Let&apos;s talk <ArrowUpRight className="size-4" />
-            </Link>
+              onClick={() => setMenuOpen(false)}
+              fullWidth
+            />
           </div>
         </motion.div>
       )}
