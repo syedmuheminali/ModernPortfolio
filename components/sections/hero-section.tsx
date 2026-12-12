@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { StatusDot } from '@/components/common/status-dot'
+import { DownloadCvButton } from '@/components/sections/download-cv-button'
 import { HeroCodePlayground } from '@/components/sections/hero-code-playground'
 
 export function HeroSection() {
@@ -65,15 +66,7 @@ export function HeroSection() {
               Discuss project{' '}
               <ArrowUpRight className="size-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
             </a>
-            <a
-              href="/Syed-Muhemin-Ali-Software-Engineer-CV.pdf"
-              download="Syed-Muhemin-Ali-Software-Engineer-CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-card px-5 py-3 text-sm font-medium transition hover:bg-muted"
-            >
-              Download CV
-            </a>
+            <DownloadCvButton />
           </div>
 
           <a
