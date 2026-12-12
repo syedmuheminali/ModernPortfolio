@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { NavbarBrand } from '@/components/navbar-brand'
 
 export const navItems = ['About', 'Skills', 'Projects', 'Experience', 'Services', 'Blog']
 
@@ -27,16 +28,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 py-4 sm:px-6 lg:px-8">
       <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-border bg-card/80 px-4 py-3 shadow-[0_8px_30px_rgb(0,0,0,.04)] backdrop-blur-xl sm:px-5">
-        <Link
-          href="/"
-          aria-label="Syed Muhemin Ali - Home"
-          className="flex items-center gap-2 font-semibold tracking-tight transition hover:opacity-80"
-        >
-          <span className="grid size-8 place-items-center rounded-full bg-foreground text-sm text-background font-bold">
-            M.
-          </span>
-          <span className="text-sm font-semibold sm:text-base">Syed Muhemin Ali</span>
-        </Link>
+        <NavbarBrand />
 
         <div className="hidden items-center gap-5 text-sm text-muted-foreground md:flex">
           {navItems.map(item => {

@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { PageLoader } from '@/components/page-loader'
 import { ScrollProgress } from '@/components/scroll-progress'
 import { Header } from '@/components/header'
 import { HeroSection } from '@/components/sections/hero-section'
@@ -33,7 +32,6 @@ export function Portfolio() {
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-background text-foreground">
-      <PageLoader />
       <ScrollProgress />
       <Header />
 
