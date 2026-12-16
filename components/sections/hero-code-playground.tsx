@@ -337,14 +337,14 @@ export function HeroCodePlayground() {
   return (
     <div className="relative rounded-xl border border-white/10 bg-card/[.06] p-3 backdrop-blur-sm sm:rounded-[1.35rem] sm:p-4">
       {/* Window Header + Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-        <div className="flex items-center gap-2 overflow-x-auto">
+      <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+        <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
           <span className="flex shrink-0 gap-1.5 pr-1">
             <i className="size-2 rounded-full bg-red-300" />
             <i className="size-2 rounded-full bg-yellow-300" />
             <i className="size-2 rounded-full bg-green-300" />
           </span>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             {SCENARIOS.map((item, index) => {
               const isActive = index === activeIndex
               return (
@@ -352,7 +352,7 @@ export function HeroCodePlayground() {
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectScenario(index)}
-                  className={`rounded-md px-2 py-0.5 font-mono text-[10px] transition ${
+                  className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[9.5px] transition sm:px-2 sm:text-[10px] ${
                     isActive
                       ? 'bg-white/15 font-medium text-white'
                       : 'text-white/45 hover:bg-white/5 hover:text-white/80'
@@ -365,7 +365,7 @@ export function HeroCodePlayground() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[9px] font-medium uppercase tracking-wider text-emerald-300">
             <StatusDot tone="bright" size="xs" />
             Live
@@ -391,10 +391,10 @@ export function HeroCodePlayground() {
       </div>
 
       {/* Split Live Coding (Left) + Real-Time Answer Output (Right) */}
-      <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-[1.28fr_.72fr]">
+      <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-[1.25fr_.75fr]">
         {/* Left: Live Coding Editor */}
-        <div className="flex min-h-[196px] flex-col justify-between rounded-lg border border-white/10 bg-black/35 p-2.5 sm:h-[224px]">
-          <div className="overflow-x-auto font-mono text-[10px] leading-[1.55] text-white/85 sm:text-[10.5px]">
+        <div className="flex min-h-[236px] flex-col justify-between overflow-hidden rounded-lg border border-white/10 bg-black/35 p-2.5 sm:h-[268px]">
+          <div className="overflow-x-auto font-mono text-[10px] leading-[1.45] text-white/85 sm:text-[10.5px]">
             {codeLines.map((line, idx) => {
               const isLastLine = idx === codeLines.length - 1
               return (
@@ -423,7 +423,7 @@ export function HeroCodePlayground() {
         </div>
 
         {/* Right: Real-Time Output / Answers */}
-        <div className="flex min-h-[172px] flex-col justify-between rounded-lg border border-white/10 bg-black/45 p-2.5 sm:h-[224px]">
+        <div className="flex min-h-[228px] flex-col justify-between overflow-hidden rounded-lg border border-white/10 bg-black/45 p-2.5 sm:h-[268px]">
           <div>
             <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
               <span className="flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-white/60">
