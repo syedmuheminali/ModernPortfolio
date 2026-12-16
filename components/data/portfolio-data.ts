@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Code2, Globe2, Layers3, LucideIcon, Server, Sparkles } from 'lucide-react'
+import { BriefcaseBusiness, Code2, Globe2, Layers3, LucideIcon, Play, Server, Sparkles } from 'lucide-react'
 import { StaticImageData } from 'next/image'
 import genAiImage1 from '@/components/ProjectImages/GenAiPorject/image1.png'
 import genAiImage2 from '@/components/ProjectImages/GenAiPorject/image2.png'
@@ -9,6 +9,7 @@ import genAiImage6 from '@/components/ProjectImages/GenAiPorject/image6.png'
 import genAiImage7 from '@/components/ProjectImages/GenAiPorject/image7.png'
 import genAiImage8 from '@/components/ProjectImages/GenAiPorject/image8.png'
 import genAiImage9 from '@/components/ProjectImages/GenAiPorject/image9.png'
+import youtubeImage1 from '@/components/ProjectImages/YouTubeProject/image1.jpg'
 
 export interface ProjectItem {
   id?: string
@@ -22,7 +23,6 @@ export interface ProjectItem {
   icon: LucideIcon
   coverImage?: StaticImageData | string
   images?: (StaticImageData | string)[]
-  githubUrl?: string
   liveUrl?: string
 }
 
@@ -102,7 +102,6 @@ export const genAiImages = [
   genAiImage9,
 ]
 
-export const genAiGithubUrl = 'https://github.com/syedmuheminali/Gemani-Project'
 export const genAiLiveUrl = 'https://gemani-project.vercel.app'
 
 export const projects: ProjectItem[] = [
@@ -117,8 +116,20 @@ export const projects: ProjectItem[] = [
     icon: Code2,
     coverImage: genAiImage6,
     images: genAiImages,
-    githubUrl: genAiGithubUrl,
     liveUrl: genAiLiveUrl,
+  },
+  {
+    title: 'YouTube Clone',
+    type: 'Web App',
+    description: 'A YouTube-inspired web application focused on real-world features, API optimization, and performance.',
+    modalDescription: 'A YouTube-inspired web application featuring a full YouTube-like UI (Sidebar, Navbar, Homepage & Watch Page), dynamic search suggestions via the YouTube API with debouncing and search caching, Redux Toolkit state management, nested comments with replies, simulated live chat, and infinite scrolling with shimmer UI.',
+    tags: ['React.js', 'Redux Toolkit', 'YouTube API', 'JavaScript', 'Responsive'],
+    features: ['Debouncing & Search Caching', 'Nested Comments & Live Chat', 'Infinite Scroll & Shimmer UI'],
+    tone: 'from-red-100 via-white to-rose-100',
+    icon: Play,
+    coverImage: youtubeImage1,
+    images: [youtubeImage1],
+    liveUrl: 'https://lnkd.in/dNhPRKEN',
   },
   {
     title: 'E-Commerce Platform',
@@ -131,7 +142,6 @@ export const projects: ProjectItem[] = [
     icon: Globe2,
     coverImage: undefined, // Yahan aap card cover image add kar sakte hain (e.g. image import karke)
     images: [], // Yahan aap modal ke screenshots add kar sakte hain (e.g. [image1, image2])
-    githubUrl: 'https://github.com/syedmuheminali', // Yahan apna GitHub link lagayein
     liveUrl: undefined, // Yahan apna Live Demo link lagayein
   },
   {
@@ -145,21 +155,6 @@ export const projects: ProjectItem[] = [
     icon: Layers3,
     coverImage: undefined, // Yahan aap card cover image add kar sakte hain
     images: [], // Yahan aap modal ke screenshots add kar sakte hain
-    githubUrl: 'https://github.com/syedmuheminali', // Yahan apna GitHub link lagayein
-    liveUrl: undefined, // Yahan apna Live Demo link lagayein
-  },
-  {
-    title: 'MotorCar Service Platform',
-    type: 'Marketplace',
-    description: 'A service booking platform connecting drivers with trusted automotive experts.',
-    modalDescription: 'On-demand automotive service marketplace built with TypeScript and Express. Features interactive map search, service provider profiles, appointment scheduling, and customer reviews.',
-    tags: ['TypeScript', 'Express', 'Maps'],
-    features: ['Booking flow', 'Provider profiles', 'Location search'],
-    tone: 'from-slate-200 via-white to-blue-100',
-    icon: BriefcaseBusiness,
-    coverImage: undefined, // Yahan aap card cover image add kar sakte hain
-    images: [], // Yahan aap modal ke screenshots add kar sakte hain
-    githubUrl: 'https://github.com/syedmuheminali', // Yahan apna GitHub link lagayein
     liveUrl: undefined, // Yahan apna Live Demo link lagayein
   },
 ]

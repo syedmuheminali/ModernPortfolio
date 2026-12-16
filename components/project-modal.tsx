@@ -210,22 +210,6 @@ export function ProjectModal({
               </div>
 
               <div className="flex w-full items-center justify-end gap-2.5 sm:w-auto">
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${project.title} GitHub repository`}
-                    title="GitHub repository"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium transition hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-4 sm:py-2 sm:text-sm"
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                      <path d="M12 .297a12 12 0 0 0-3.797 23.4c.6.11.82-.26.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.303-5.466-1.333-5.466-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.496 11.496 0 0 1 6.006 0c2.291-1.553 3.297-1.23 3.297-1.23.655 1.653.243 2.874.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.61-2.805 5.624-5.475 5.921.43.372.823 1.103.823 2.222v3.293c0 .32.216.694.825.576A12.004 12.004 0 0 0 24 12.297c0-6.627-5.373-12-12-12Z" />
-                    </svg>{' '}
-                    GitHub
-                  </a>
-                )}
-
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}

@@ -66,25 +66,36 @@ function SantaBicycleIllustration({ reducedMotion }: { reducedMotion: boolean | 
       {/* Warm golden headlight beam illuminating snowy path */}
       <polygon points="134,54 208,38 208,76" fill="url(#headlight-beam)" />
 
-      {/* Subtle snow kick-up trail behind rear wheel */}
+      {/* Visible smoke / exhaust trail behind rear wheel */}
       {!reducedMotion && (
         <g>
-          <motion.circle
-            cx="18"
-            cy="104"
-            r="2"
-            fill="rgba(226,232,240,0.65)"
-            animate={{ x: [0, -14], opacity: [0.7, 0], scale: [1, 0.4] }}
-            transition={{ duration: 0.65, repeat: Infinity, ease: 'easeOut' }}
-          />
-          <motion.circle
-            cx="24"
-            cy="100"
-            r="1.6"
-            fill="rgba(186,230,253,0.6)"
-            animate={{ x: [0, -18], y: [0, -4], opacity: [0.6, 0] }}
-            transition={{ duration: 0.8, delay: 0.2, repeat: Infinity, ease: 'easeOut' }}
-          />
+          {[
+            { cx: 28, cy: 100, r: 4.5, dx: -42, dy: -8, duration: 0.75, delay: 0 },
+            { cx: 24, cy: 96, r: 5.5, dx: -52, dy: -14, duration: 0.9, delay: 0.15 },
+            { cx: 26, cy: 103, r: 4, dx: -38, dy: -5, duration: 0.7, delay: 0.3 },
+            { cx: 22, cy: 98, r: 6.5, dx: -60, dy: -18, duration: 1.0, delay: 0.45 },
+            { cx: 25, cy: 101, r: 5, dx: -48, dy: -11, duration: 0.85, delay: 0.6 },
+          ].map((puff, idx) => (
+            <motion.circle
+              key={idx}
+              cx={puff.cx}
+              cy={puff.cy}
+              r={puff.r}
+              fill="rgba(226, 232, 240, 0.75)"
+              animate={{
+                x: [0, puff.dx],
+                y: [0, puff.dy],
+                scale: [0.6, 1.8],
+                opacity: [0.85, 0.45, 0],
+              }}
+              transition={{
+                duration: puff.duration,
+                delay: puff.delay,
+                repeat: Infinity,
+                ease: 'easeOut',
+              }}
+            />
+          ))}
         </g>
       )}
 
